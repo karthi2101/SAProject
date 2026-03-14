@@ -308,9 +308,7 @@ function FounderSection() {
                   {/* Quote */}
                   <div className="bg-secondary/5 border-l-4 border-primary pl-6 py-4 rounded-r-xl mb-8">
                     <Quote className="w-5 h-5 text-primary mb-2" />
-                    <p className="text-foreground/85 italic font-medium">
-                      "I know every nook and corner of this city. Wherever you want to go, I'll get you there safely and on time."
-                    </p>
+                    <p className="text-foreground/85 italic font-medium">"We Understand you. Wherever you want to go, We'll get you there safely and on time."</p>
                     <p className="text-muted-foreground text-sm mt-2 font-semibold">— Mr. Srinivasan</p>
                   </div>
                 </div>
