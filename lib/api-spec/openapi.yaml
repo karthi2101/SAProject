@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Arunachala Grace API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: bookings
+    description: Booking operations
+  - name: feedbacks
+    description: Feedback operations
 paths:
   /healthz:
     get:
@@ -24,6 +27,67 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /bookings:
+    post:
+      operationId: createBooking
+      tags: [bookings]
+      summary: Create a booking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBookingRequest"
+      responses:
+        "201":
+          description: Booking created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /feedbacks:
+    get:
+      operationId: listFeedbacks
+      tags: [feedbacks]
+      summary: List feedbacks
+      responses:
+        "200":
+          description: List of feedbacks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Feedback"
+    post:
+      operationId: createFeedback
+      tags: [feedbacks]
+      summary: Create feedback
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFeedbackRequest"
+      responses:
+        "201":
+          description: Feedback created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Feedback"
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +97,88 @@ components:
           type: string
       required:
         - status
-
+    Booking:
+      type: object
+      properties:
+        id:
+          type: string
+        created_at:
+          type: string
+        full_name:
+          type: string
+        email:
+          type: string
+        service_type:
+          type: string
+        preferred_date:
+          type: string
+        notes:
+          type: string
+      required:
+        - id
+        - created_at
+        - full_name
+        - email
+        - service_type
+        - preferred_date
+    CreateBookingRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+        email:
+          type: string
+        service_type:
+          type: string
+        preferred_date:
+          type: string
+        notes:
+          type: string
+      required:
+        - full_name
+        - email
+        - service_type
+        - preferred_date
+    Feedback:
+      type: object
+      properties:
+        id:
+          type: string
+        created_at:
+          type: string
+        name:
+          type: string
+        content:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+      required:
+        - id
+        - created_at
+        - name
+        - content
+        - rating
+    CreateFeedbackRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        content:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+      required:
+        - name
+        - content
+        - rating
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error

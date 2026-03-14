@@ -1,0 +1,12 @@
+packages:
+  "framer-motion": "For elegant page transitions and scroll-triggered animations"
+  "react-hook-form": "For robust form state management in Booking and Feedback"
+  "@hookform/resolvers": "For Zod validation integration with react-hook-form"
+  "zod": "For form schema validation"
+  "date-fns": "For human-readable date formatting in the admin dashboard"
+
+images: []
+
+notes:
+  - Assumes standard REST API JSON responses
+  - Admin bookings endpoint /api/bookings is assumed to exist for GET based on typical CRUD, even if missing from generated hooks in context

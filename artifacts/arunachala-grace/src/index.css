@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(40 33% 98%); /* Warm stone-50 */
+  --color-foreground: hsl(24 10% 10%); /* Deep stone-900 */
+  
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(24 10% 10%);
+  
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(24 10% 10%);
+  
+  --color-primary: hsl(24 90% 58%); /* Rich orange-600 */
+  --color-primary-foreground: hsl(0 0% 100%);
+  
+  --color-secondary: hsl(40 20% 90%);
+  --color-secondary-foreground: hsl(24 10% 10%);
+  
+  --color-muted: hsl(40 20% 92%);
+  --color-muted-foreground: hsl(24 5% 45%);
+  
+  --color-accent: hsl(24 90% 58%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  
+  --color-border: hsl(40 15% 85%);
+  --color-input: hsl(40 15% 85%);
+  --color-ring: hsl(24 90% 58%);
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/20 selection:text-primary;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Utilities for elegant styling */
+@layer utilities {
+  .glass-nav {
+    @apply bg-background/80 backdrop-blur-lg border-b border-border/50 shadow-sm;
+  }
+  .heading-elegant {
+    @apply font-serif font-semibold text-foreground tracking-tight;
+  }
+}
