@@ -64,7 +64,7 @@ export function Navbar() {
               <AutoRickshawIcon className="w-9 h-9" />
             </div>
             <div>
-              <div className={`text-xl font-bold tracking-tight leading-tight ${isScrolled || !isHome ? "text-secondary" : "text-white"}`}>Seenu Auto</div>
+              <div className={`text-xl font-bold tracking-tight leading-tight ${isScrolled || !isHome ? "text-secondary" : "text-white"}`}>SK Auto Service</div>
               <div className={`text-xs font-medium tracking-wide ${isScrolled || !isHome ? "text-muted-foreground" : "text-white/70"}`}>
                 Tiruvannamalai
               </div>

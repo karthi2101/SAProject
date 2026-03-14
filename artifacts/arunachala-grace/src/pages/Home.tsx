@@ -43,19 +43,8 @@ export default function Home() {
 
 function HeroSection() {
   return (
-    <section id="hero" className="relative h-screen flex items-center justify-center overflow-hidden">
-      {/* Auto-rickshaw city street background */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: 'url("https://images.unsplash.com/photo-1570168007204-dfb528c6958f?q=80&w=2000&auto=format&fit=crop")',
-          backgroundPosition: 'center 60%',
-          backgroundSize: 'cover',
-        }}
-      >
-        <div className="absolute inset-0 bg-secondary/70 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-b from-secondary/60 via-secondary/40 to-secondary/80" />
-      </div>
+    <section id="hero" className="relative h-screen flex items-center justify-center overflow-hidden bg-secondary">
+      <div className="absolute inset-0 bg-gradient-to-br from-secondary via-secondary/95 to-secondary/80" />
 
       {/* Yellow accent strip at top */}
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-primary z-20" />
@@ -114,8 +103,8 @@ function InfoSection() {
             className="relative h-[520px] rounded-[2rem] overflow-hidden shadow-2xl group"
           >
             <img
-              src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1000&auto=format&fit=crop"
-              alt="Tiruvannamalai City"
+              src="/auto-rickshaw.png"
+              alt="SK Auto Service"
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent" />
@@ -483,15 +472,6 @@ function FeedbackSection() {
   return (
     <section id="feedback" className="py-28 bg-secondary relative overflow-hidden flex items-center min-h-[700px]">
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-primary" />
-      {/* City streets background */}
-      <div
-        className="absolute inset-0 z-0 opacity-10"
-        style={{
-          backgroundImage: 'url("https://images.unsplash.com/photo-1570168007204-dfb528c6958f?q=80&w=2000&auto=format&fit=crop")',
-          backgroundPosition: 'center',
-          backgroundSize: 'cover',
-        }}
-      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 items-start">
