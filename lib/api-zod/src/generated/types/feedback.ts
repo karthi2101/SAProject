@@ -16,4 +16,5 @@ export interface Feedback {
    * @maximum 5
    */
   rating: number;
+  service_type?: string;
 }

@@ -37,6 +37,7 @@ export interface Feedback {
    * @maximum 5
    */
   rating: number;
+  service_type?: string;
 }
 
 export interface CreateFeedbackRequest {
@@ -47,6 +48,7 @@ export interface CreateFeedbackRequest {
    * @maximum 5
    */
   rating: number;
+  service_type?: string;
 }
 
 export interface ErrorResponse {

@@ -9,6 +9,7 @@ export const feedbacksTable = pgTable("feedbacks", {
   name: text("name").notNull(),
   content: text("content").notNull(),
   rating: integer("rating").notNull(),
+  service_type: text("service_type"),
 }, (table) => [
   check("rating_range", sql`${table.rating} >= 1 AND ${table.rating} <= 5`),
 ]);

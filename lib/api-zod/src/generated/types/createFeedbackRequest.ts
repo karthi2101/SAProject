@@ -14,4 +14,5 @@ export interface CreateFeedbackRequest {
    * @maximum 5
    */
   rating: number;
+  service_type?: string;
 }

@@ -25,6 +25,7 @@ const feedbackSchema = z.object({
   name: z.string().min(2, "Name is required"),
   content: z.string().min(10, "Please share a bit more about your experience"),
   rating: z.coerce.number().min(1).max(5),
+  service_type: z.string().optional(),
 });
 
 export default function Home() {
@@ -453,7 +454,7 @@ function FeedbackSection() {
 
   const form = useForm<z.infer<typeof feedbackSchema>>({
     resolver: zodResolver(feedbackSchema),
-    defaultValues: { name: "", content: "", rating: 5 },
+    defaultValues: { name: "", content: "", rating: 5, service_type: "" },
   });
 
   const onSubmit = async (values: z.infer<typeof feedbackSchema>) => {
@@ -527,11 +528,10 @@ function FeedbackSection() {
               <div className="space-y-2">
                 <label className="text-sm font-semibold text-foreground">Service Used</label>
                 <select
+                  {...form.register("service_type")}
                   className="w-full px-4 py-3 rounded-xl border-2 border-border bg-background focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none appearance-none"
-                  disabled
-                  defaultValue=""
                 >
-                  <option value="" disabled>Select the service you used (optional)</option>
+                  <option value="">Select the service you used (optional)</option>
                   {SERVICE_OPTIONS.map((opt) => (
                     <option key={opt} value={opt}>{opt}</option>
                   ))}
