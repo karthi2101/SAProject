@@ -66,6 +66,14 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
+    proxy: process.env.API_PORT
+      ? {
+          "/api": {
+            target: `http://localhost:${process.env.API_PORT}`,
+            changeOrigin: true,
+          },
+        }
+      : undefined,
   },
   preview: {
     port,
